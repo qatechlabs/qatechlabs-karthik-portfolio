@@ -18,7 +18,7 @@ export function Hero() {
       <Container className="relative grid items-center gap-12 pt-10 pb-16 sm:pt-16 lg:min-h-[calc(100dvh-4.5rem)] lg:grid-cols-[1.08fr_0.92fr] lg:gap-14 lg:py-10">
         <div>
           <Reveal>
-            <p className="inline-flex items-center gap-2.5 rounded-full border border-paper-100/12 px-3.5 py-1.5 font-mono text-[0.66rem] tracking-[0.2em] text-mist-300 uppercase">
+            <p className="inline-flex items-center gap-2.5 rounded-full border border-paper-100/12 px-3.5 py-1.5 text-[0.66rem] text-mist-300">
               <span aria-hidden="true" className="size-1.5 rounded-full bg-rose-400" />
               {site.name} · {site.brand}
             </p>
@@ -64,11 +64,11 @@ export function Hero() {
                 Download résumé
               </ButtonLink>
               <span className="text-mist-400">
-                <span className="font-mono text-[0.64rem] tracking-[0.18em] text-mist-500 uppercase">Based in </span>
+                <span className="text-[0.64rem] text-mist-500">Based in </span>
                 {site.location}
               </span>
               <span className="text-mist-400">
-                <span className="font-mono text-[0.64rem] tracking-[0.18em] text-mist-500 uppercase">Open to </span>
+                <span className="text-[0.64rem] text-mist-500">Open to </span>
                 Senior SDET, Lead SDET, QE Architect
               </span>
             </div>

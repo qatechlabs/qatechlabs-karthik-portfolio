@@ -41,7 +41,7 @@ export function sectionsFor(study: CaseStudy) {
 function Section({ id, label, index, children }: { id: string; label: string; index: number; children: ReactNode }) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-28 border-t border-paper-100/[0.08] py-12 first:border-t-0 first:pt-0">
-      <p className="font-mono text-[0.7rem] tracking-[0.18em] text-rose-400/80" aria-hidden="true">
+      <p className="text-[0.7rem] text-rose-400/80" aria-hidden="true">
         {String(index + 1).padStart(2, "0")}
       </p>
       <h2 id={`${id}-title`} className="mt-3 font-display text-[2rem] leading-tight text-paper-50">
@@ -99,7 +99,7 @@ function MediaFrame({ slot }: { slot: MediaSlot }) {
       )}
       <figcaption className="flex items-center justify-between gap-3 border-t border-paper-100/[0.07] px-4 py-3 text-sm">
         <span className="text-paper-100">{slot.title}</span>
-        <span className="font-mono text-[0.65rem] tracking-[0.14em] text-mist-500 uppercase">{mediaKindLabel[slot.kind]}</span>
+        <span className="text-[0.65rem] text-mist-500">{mediaKindLabel[slot.kind]}</span>
       </figcaption>
     </figure>
   );
@@ -139,7 +139,7 @@ export function CaseStudyBody({ study }: { study: CaseStudy }) {
           <figure className="overflow-hidden rounded-xl border border-paper-100/10 bg-ink">
             <figcaption className="flex flex-wrap items-center justify-between gap-2 border-b border-paper-100/[0.07] px-4 py-3">
               <span className="text-sm text-paper-100">{study.code.title}</span>
-              <span className="font-mono text-[0.65rem] tracking-[0.14em] text-rose-300 uppercase">Illustrative</span>
+              <span className="text-[0.65rem] text-rose-300">Illustrative</span>
             </figcaption>
             <pre className="max-w-full overflow-x-auto p-5 font-mono text-[0.8rem] leading-relaxed text-paper-100" tabIndex={0} aria-label={`${study.code.title} code sample`}>
               <code>{study.code.code}</code>

@@ -87,7 +87,7 @@ export function ConfidenceStack({ layers }: { layers: StackLayer[] }) {
 
   // The layer shown: what the visitor points at or chose, otherwise the layer that just landed.
   const autoIndex = phase === "build" && landed > 0 ? count - landed : phase === "release" || phase === "idle" ? 0 : null;
-  const shown = hover ?? user ?? autoIndex;
+  const shown = user ?? hover ?? autoIndex; // a click holds its choice over a passing hover
   const shownLayer = shown === null ? null : layers[shown];
 
   const choose = (i: number) => {
@@ -133,7 +133,7 @@ export function ConfidenceStack({ layers }: { layers: StackLayer[] }) {
       onPointerMove={onPointerMove}
       onPointerLeave={(e) => e.currentTarget.removeAttribute("style")}
     >
-      <div className="relative z-10 mb-2 flex items-center justify-between gap-4 font-mono text-[0.66rem] tracking-[0.2em] uppercase">
+      <div className="relative z-10 mb-2 flex items-center justify-between gap-4 text-[0.66rem]">
         <figcaption id="stack-caption" className="flex items-center gap-2 text-mist-300">
           <span aria-hidden="true" className={cn("size-1.5 rounded-full", released ? "bg-rose-400" : "bg-violet-400 cs3-blink")} />
           Release confidence
@@ -208,7 +208,7 @@ export function ConfidenceStack({ layers }: { layers: StackLayer[] }) {
                     </svg>
                   </span>
                   <span className="min-w-0 flex-1 truncate text-[0.9rem] text-paper-100">{layer.name}</span>
-                  <span className="font-mono text-[0.62rem] text-mist-500" aria-hidden="true">
+                  <span className="text-[0.62rem] text-mist-500" aria-hidden="true">
                     L0{level}
                   </span>
                 </button>
@@ -224,7 +224,7 @@ export function ConfidenceStack({ layers }: { layers: StackLayer[] }) {
             <p className="text-sm text-mist-300">{shownLayer.detail}</p>
             <ul className="mt-2.5 flex flex-wrap gap-1.5" aria-label={`${shownLayer.name} tools`}>
               {shownLayer.tools.map((tool) => (
-                <li key={tool} className="rounded-full border border-paper-100/12 px-2.5 py-0.5 font-mono text-[0.68rem] text-mist-300">
+                <li key={tool} className="rounded-full border border-paper-100/12 px-2.5 py-0.5 text-[0.68rem] text-mist-300">
                   {tool}
                 </li>
               ))}

@@ -31,7 +31,7 @@ export function Guide() {
             <Character mouth={state.mouth} speaking={state.speaking} className="size-16 shrink-0 sm:size-20" />
             <div className="min-w-0 flex-1">
               <div className="flex items-center justify-between gap-2">
-                <p className="font-mono text-[0.65rem] tracking-[0.18em] text-rose-400 uppercase">{guide.name}</p>
+                <p className="text-[0.65rem] text-rose-400">{guide.name}</p>
                 <button
                   type="button"
                   onClick={closeGuide}

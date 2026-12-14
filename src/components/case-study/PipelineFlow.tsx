@@ -30,7 +30,7 @@ export function PipelineFlow({ stages }: { stages: DiagramStage[] }) {
               animate={inView ? { opacity: 1, y: 0 } : undefined}
               transition={{ duration: 0.6, delay: index * 0.12, ease: [0.22, 1, 0.36, 1] }}
             >
-              <p className={cn("font-mono text-[0.65rem] tracking-[0.16em] uppercase transition-colors", lit ? "text-rose-300" : "text-rose-400/70")}>
+              <p className={cn("text-[0.65rem] transition-colors", lit ?"text-rose-300":"text-rose-400/70")}>
                 {String(index + 1).padStart(2, "0")} · {stage.label}
               </p>
               <ul className="mt-3 space-y-1.5 text-sm text-paper-100">

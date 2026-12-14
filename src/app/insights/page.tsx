@@ -34,27 +34,33 @@ export default function InsightsPage() {
             {published.map((item) => (
               <li key={item.slug} className="py-8">
                 <a href={item.href} target="_blank" rel="noopener noreferrer" className="group block">
-                  <p className="font-mono text-[0.7rem] text-mist-500">{item.publishedOn}</p>
-                  <h2 className="mt-2 inline-flex items-center gap-2 font-display text-[1.75rem] text-paper-50 group-hover:text-rose-200">
+                  <p className="text-sm text-mist-400">
+                    {item.publishedOn
+                      ? new Date(`${item.publishedOn}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })
+                      : null}
+                    {" · www.qatechlabs.com"}
+                  </p>
+                  <h2 className="mt-2 inline-flex items-center gap-2 font-display text-[1.6rem] leading-tight font-bold text-paper-50 group-hover:text-rose-200">
                     {item.title} <ArrowUpRight className="size-4" />
                     <span className="sr-only">(opens in a new tab)</span>
                   </h2>
                   <p className="mt-2 text-mist-300">{item.summary}</p>
                 </a>
+                <TagList items={item.topics} className="mt-4" label="Topics" />
               </li>
             ))}
           </ul>
         )}
 
         <section aria-labelledby="planned-title" className="mt-16">
-          <h2 id="planned-title" className="font-mono text-[0.72rem] tracking-[0.18em] text-mist-500 uppercase">
+          <h2 id="planned-title" className="font-display text-2xl font-bold text-paper-50">
             In preparation
           </h2>
           <Spotlight className="mt-6">
           <Reveal as="ul" className="grid gap-px overflow-hidden rounded-[1.25rem] border border-paper-100/[0.08] bg-paper-100/[0.08] md:grid-cols-2">
             {planned.map((item) => (
               <li key={item.slug} data-testid="insight-planned" data-spotlight className="w-full bg-navy-900 p-7 transition-colors hover:bg-navy-850">
-                <span className="font-mono text-[0.65rem] tracking-[0.16em] text-rose-300 uppercase">Planned</span>
+                <span className="text-[0.65rem] text-rose-300">Planned</span>
                 <h3 className="mt-3 font-display text-2xl leading-snug text-paper-50">{item.title}</h3>
                 <p className="mt-2 leading-relaxed text-mist-400">{item.summary}</p>
                 <TagList items={item.topics} className="mt-5" label="Topics" />

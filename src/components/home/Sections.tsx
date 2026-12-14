@@ -118,7 +118,7 @@ export function WorkSection({ stats, studies }: { stats: Stat[]; studies: CaseSt
                     j === i ? "border-paper-100/20 bg-navy-900" : "border-paper-100/[0.07] hover:border-paper-100/15",
                   )}
                 >
-                  <span className="flex items-center justify-between font-mono text-[0.64rem] tracking-[0.18em] text-mist-500 uppercase">
+                  <span className="flex items-center justify-between text-[0.64rem] text-mist-500">
                     <span>Case study {String(j + 1).padStart(2, "0")}</span>
                     <span>{s.organisation}</span>
                   </span>
@@ -133,7 +133,7 @@ export function WorkSection({ stats, studies }: { stats: Stat[]; studies: CaseSt
 
           <article id="work-pane" aria-live="polite" className="work-pane relative rounded-[1.6rem] p-px" data-testid="case-study-card">
             <div key={study.slug} className="cs3-in flex h-full flex-col rounded-[calc(1.6rem-1px)] bg-black p-7 sm:p-9">
-              <p className="font-mono text-[0.66rem] tracking-[0.18em] text-mist-500 uppercase">
+              <p className="text-[0.66rem] text-mist-500">
                 {study.organisation}
                 {isPending(study.period) ? "" : ` · ${study.period}`}
               </p>
@@ -183,7 +183,7 @@ export function CapabilitiesSection({ capabilities }: { capabilities: Capability
                     <svg viewBox="0 0 24 24" className="cap-ico size-6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <path d={capGlyph[j % capGlyph.length]} pathLength={1} />
                     </svg>
-                    <span className="font-mono text-[0.66rem] tracking-[0.18em] text-mist-500" aria-hidden="true">
+                    <span className="text-[0.66rem] text-mist-500" aria-hidden="true">
                       {String(j + 1).padStart(2, "0")}
                     </span>
                   </div>
@@ -221,7 +221,7 @@ export function CareerSnapshot({ roles }: { roles: Role[] }) {
                 <span className="career-node" aria-hidden="true" />
                 <p className="font-display text-[1.1rem] font-semibold text-paper-50">{role.organisation}</p>
                 {role.client ? <p className="mt-0.5 text-sm text-rose-300">Client: {role.client}</p> : null}
-                <p className="mt-2 font-mono text-[0.72rem] tracking-[0.08em] text-mist-400">
+                <p className="mt-2 text-[0.72rem] text-mist-400">
                   <VerifiedText value={role.period} />
                 </p>
                 <p className="mt-1 text-sm leading-relaxed text-mist-300">

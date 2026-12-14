@@ -63,7 +63,7 @@ export default function AboutPage() {
             <ol className="mt-10 grid gap-px overflow-hidden rounded-[1.25rem] border border-paper-100/[0.08] bg-paper-100/[0.08] sm:grid-cols-2">
               {about.approach.map((item, index) => (
                 <li key={item.title} className="bg-navy-900 p-6">
-                  <span className="font-mono text-[0.7rem] text-rose-400" aria-hidden="true">
+                  <span className="text-[0.7rem] text-rose-400" aria-hidden="true">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <h3 className="mt-3 font-medium text-paper-50">{item.title}</h3>
@@ -94,7 +94,7 @@ export default function AboutPage() {
             <dl className="mt-8 divide-y divide-paper-100/[0.08] border-y border-paper-100/[0.08]">
               {skills.map((group) => (
                 <div key={group.area} className="grid gap-2 py-5 sm:grid-cols-[13rem_1fr]">
-                  <dt className="font-mono text-[0.72rem] tracking-[0.16em] text-mist-500 uppercase">{group.area}</dt>
+                  <dt className="text-[0.72rem] text-mist-500">{group.area}</dt>
                   <dd className="text-paper-100">{group.items.join(" · ")}</dd>
                 </div>
               ))}

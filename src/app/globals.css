@@ -275,13 +275,13 @@ main h2.reveal.in { clip-path: inset(-10% -5% -25% -5%); translate: 0; }
 .ft3-grid nav { opacity: 0; transform: translateY(14px); transition: opacity .7s, transform .7s cubic-bezier(.16, 1, .3, 1); }
 .ft3-grid > :nth-child(2) { transition-delay: .08s; }
 .ft3.in .ft3-grid nav { opacity: 1; transform: none; }
-.ft3-grid h3 { font-family: var(--font-mono); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--color-mist-500); margin-bottom: 14px; }
+.ft3-grid h3 { font-family: var(--font-display); font-size: 15px; font-weight: 700; color: var(--color-paper-50); margin-bottom: 14px; }
 .ft3-grid ul { display: grid; gap: 9px; font-size: 14.5px; }
 .ft3-grid a { display: inline-block; color: var(--color-mist-300); background: linear-gradient(90deg, var(--a1), var(--a2)) 0 100% / 0 1.5px no-repeat; padding-bottom: 2px; transition: background-size .45s cubic-bezier(.16, 1, .3, 1), color .3s, transform .45s cubic-bezier(.16, 1, .3, 1); }
 .ft3-grid a:hover { background-size: 100% 1.5px; color: var(--color-paper-50); transform: translateX(6px); }
 .ft3-end { display: flex; flex-direction: column; gap: 12px; padding-top: 20px; font-size: 12.5px; color: var(--color-mist-500); border-top: 1px solid color-mix(in srgb, var(--color-paper-100) 10%, transparent); }
 @media (min-width: 900px) { .ft3-end { flex-direction: row; align-items: center; } .ft3-end .ft3-note { margin-left: auto; } }
-.ft3-clock { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); }
+.ft3-clock { display: inline-flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; }
 .ft3-clock i { width: 7px; height: 7px; border-radius: 50%; background: var(--a1); animation: blink 2s ease-in-out infinite; }
 .ft3-up { display: grid; place-items: center; width: 42px; height: 42px; flex: none; border-radius: 50%; color: var(--color-paper-50); border: 1px solid color-mix(in srgb, var(--color-paper-100) 20%, transparent); transition: transform .5s cubic-bezier(.16, 1, .3, 1), background .3s, color .3s; }
 .ft3-up:hover { transform: translateY(-5px); background: linear-gradient(135deg, var(--a1), var(--a2)); color: #04140e; border-color: transparent; }
@@ -308,7 +308,7 @@ main h2.reveal.in { clip-path: inset(-10% -5% -25% -5%); translate: 0; }
 .cs3-plate::after { content: ""; position: absolute; inset: -20% -60%; background: linear-gradient(90deg, transparent 40%, color-mix(in srgb, var(--a1l) 55%, transparent) 50%, transparent 60%); transform: translateX(-70%); opacity: 0; }
 .cs3-plate.scan::after { animation: cs3-scan .85s cubic-bezier(.4, 0, .2, 1) both; }
 @keyframes cs3-scan { 0% { transform: translateX(-70%); opacity: 1; } 100% { transform: translateX(70%); opacity: 0; } }
-.cs3-tag { position: absolute; left: 12px; top: 10px; font-family: var(--font-mono); font-size: 10px; letter-spacing: .12em; color: var(--color-mist-300); }
+.cs3-tag { position: absolute; left: 12px; top: 10px; font-size: 11px; font-weight: 600; color: var(--color-mist-300); }
 .cs3-name { position: absolute; left: 12px; bottom: 9px; right: 10px; font-size: 10px; line-height: 1.15; color: var(--color-paper-100); opacity: .85; }
 .cs3-glyph { position: absolute; right: 12px; top: 10px; width: 44px; color: var(--a1l); }
 .cs3-plate:nth-child(-n + 3) .cs3-glyph { color: var(--a2l); }
@@ -316,7 +316,7 @@ main h2.reveal.in { clip-path: inset(-10% -5% -25% -5%); translate: 0; }
 /* Release: a beam of light rises through the stack to the badge. */
 .cs3-beam { position: absolute; z-index: 1; left: 50%; bottom: 18%; width: 2px; height: 72%; margin-left: -1px; border-radius: 2px; background: linear-gradient(to top, transparent, var(--a1) 30%, var(--a2l)); transform-origin: bottom; transform: scaleY(0); opacity: 0; transition: transform .9s cubic-bezier(.16, 1, .3, 1), opacity .4s; filter: drop-shadow(0 0 6px color-mix(in srgb, var(--a1) 80%, transparent)); }
 .cs3-beam.on { transform: scaleY(1); opacity: 1; }
-.cs3-badge { position: absolute; left: 50%; top: 0; z-index: 2; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; padding: 6px 12px; border-radius: 9999px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .04em; color: #04140e; background: linear-gradient(100deg, var(--a1l), var(--a1) 55%, var(--a2)); transform: translate(-50%, 8px) scale(.9); opacity: 0; transition: transform .7s cubic-bezier(.16, 1, .3, 1) .5s, opacity .5s .5s; }
+.cs3-badge { position: absolute; left: 50%; top: 0; z-index: 2; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; padding: 6px 12px; border-radius: 9999px; font-size: 12px; font-weight: 600; color: #04140e; background: linear-gradient(100deg, var(--a1l), var(--a1) 55%, var(--a2)); transform: translate(-50%, 8px) scale(.9); opacity: 0; transition: transform .7s cubic-bezier(.16, 1, .3, 1) .5s, opacity .5s .5s; }
 .cs3-badge.on { transform: translate(-50%, 0) scale(1); opacity: 1; }
 .cs3-tick { display: grid; place-items: center; width: 20px; height: 20px; flex: none; border-radius: 9999px; border: 1px solid color-mix(in srgb, var(--color-paper-100) 22%, transparent); color: transparent; transition: background .4s, border-color .4s, color .4s, transform .4s cubic-bezier(.16, 1, .3, 1); }
 .cs3-tick svg { width: 12px; height: 12px; }

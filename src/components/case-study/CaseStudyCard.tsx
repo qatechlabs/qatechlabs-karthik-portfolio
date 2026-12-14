@@ -31,7 +31,7 @@ export function CaseStudyCard({
         aria-hidden="true"
         className="hidden"
       />
-      <div className="relative flex items-center justify-between font-mono text-[0.7rem] tracking-[0.18em] text-mist-500 uppercase">
+      <div className="relative flex items-center justify-between text-[0.7rem] text-mist-500">
         <span>Case study {String(index + 1).padStart(2, "0")}</span>
         <span className="text-right">{study.organisation}</span>
       </div>

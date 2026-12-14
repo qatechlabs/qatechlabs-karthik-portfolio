@@ -201,7 +201,7 @@ function Narration({ scene, index, count, progress }: { scene: WalkthroughScene;
           exit={{ opacity: 0, transition: { duration: 0.12 } }}
           data-testid="walkthrough-narration"
         >
-          <p className="font-mono text-[0.7rem] tracking-[0.18em] text-mist-400 uppercase">
+          <p className="text-[0.7rem] text-mist-400">
             {String(index + 1).padStart(2, "0")} / {String(count).padStart(2, "0")} · {scene.kicker}
           </p>
           <h3 className="mt-3 font-display text-[1.55rem] leading-[1.08] font-semibold text-paper-50 sm:text-[1.9rem] lg:text-[2.1rem]">{scene.title}</h3>
@@ -218,7 +218,7 @@ function Narration({ scene, index, count, progress }: { scene: WalkthroughScene;
         {scene.beats.map((label, i) => {
           const done = i < beat;
           return (
-            <li key={label} className={cn("flex items-center gap-2 font-mono text-[0.7rem] tracking-[0.08em] transition-colors duration-500", done ? "text-rose-300" : "text-mist-400")}>
+            <li key={label} className={cn("flex items-center gap-2 text-[0.7rem] transition-colors duration-500", done ?"text-rose-300":"text-mist-400")}>
               <span className={cn("size-1.5 rounded-full transition-colors duration-500", done ? "bg-rose-400" : "bg-mist-500/50")} aria-hidden="true" />
               {label}
             </li>
@@ -255,7 +255,7 @@ function Dots({ scenes, index, onSelect, progress }: { scenes: WalkthroughScene[
           </li>
         ))}
       </ol>
-      <span className="font-mono text-[0.7rem] tracking-[0.18em] text-mist-400 uppercase">
+      <span className="text-[0.7rem] text-mist-400">
         {String(index + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
       </span>
     </nav>
@@ -322,7 +322,7 @@ function StaticWalkthrough({ scenes }: { scenes: WalkthroughScene[] }) {
             return (
               <li key={scene.id} className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-14">
                 <div>
-                  <p className="font-mono text-[0.7rem] tracking-[0.18em] text-mist-400 uppercase">
+                  <p className="text-[0.7rem] text-mist-400">
                     {String(index + 1).padStart(2, "0")} / {String(list.length).padStart(2, "0")} · {scene.kicker}
                   </p>
                   <h3 className="mt-3 font-display text-[2rem] leading-[1.08] font-semibold text-paper-50">{scene.title}</h3>

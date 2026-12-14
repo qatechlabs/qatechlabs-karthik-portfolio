@@ -6,7 +6,7 @@ export function TagList({ items, className, label }: { items: string[]; classNam
   return (
     <ul
       aria-label={label}
-      className={cn("flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-[0.75rem] text-mist-400", className)}
+      className={cn("flex flex-wrap gap-x-4 gap-y-1.5 text-[0.75rem] text-mist-400", className)}
     >
       {items.map((item, index) => (
         <li key={item} className="flex items-center gap-4">

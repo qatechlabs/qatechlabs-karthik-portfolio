@@ -42,7 +42,7 @@ export function SiteHeader({ nav, name, role }: { nav: NavItem[]; name: string; 
           <Monogram />
           <span className="flex flex-col leading-tight">
             <span className="font-display text-[1.05rem] font-bold tracking-tight text-paper-50">{name}</span>
-            <span className="hidden font-mono text-[0.62rem] tracking-[0.18em] text-mist-400 uppercase sm:block">{role}</span>
+            <span className="hidden text-[0.62rem] text-mist-400 sm:block">{role}</span>
             <span className="sr-only">, home</span>
           </span>
         </Link>

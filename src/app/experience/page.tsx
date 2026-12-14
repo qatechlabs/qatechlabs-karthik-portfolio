@@ -37,7 +37,7 @@ export default function ExperiencePage() {
             <li key={role.slug} className="relative grid gap-4 pb-16 pl-10 last:pb-0 md:grid-cols-[12rem_1fr] md:gap-12 md:pl-0">
               <span aria-hidden="true" className="absolute top-2 left-0 z-10 size-[0.95rem] rounded-full border border-rose-400 bg-navy-950 shadow-[0_0_0_4px_var(--color-navy-950)] md:left-[13rem]" />
               <div className="md:pt-1 md:text-right">
-                <p className="font-mono text-[0.72rem] tracking-[0.12em] text-mist-400">
+                <p className="text-[0.72rem] text-mist-400">
                   <VerifiedText value={role.period} />
                 </p>
               </div>
@@ -78,14 +78,14 @@ export default function ExperiencePage() {
               <h3 className="text-sm font-medium text-mist-400">Education</h3>
               <p className="mt-2 text-paper-50">{education.degree}</p>
               <p className="mt-1 text-mist-300">{education.school}</p>
-              <p className="mt-1 font-mono text-[0.72rem] tracking-[0.12em] text-mist-400">{education.period}</p>
+              <p className="mt-1 text-[0.72rem] text-mist-400">{education.period}</p>
             </div>
             <div>
               <h3 className="text-sm font-medium text-mist-400">Certifications</h3>
               <ul className="mt-2 divide-y divide-paper-100/[0.06]">
                 {credentials.map((c) => (
                   <li key={c.name} className="flex flex-wrap items-baseline gap-x-4 gap-y-1 py-2.5">
-                    <span className="w-12 font-mono text-[0.72rem] tracking-[0.12em] text-mist-400">{c.year}</span>
+                    <span className="w-12 text-[0.72rem] text-mist-400">{c.year}</span>
                     <span className="text-paper-50">{c.name}</span>
                     <span className="text-mist-400">{c.issuer}</span>
                   </li>
