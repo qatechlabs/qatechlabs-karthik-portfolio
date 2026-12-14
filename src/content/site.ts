@@ -32,7 +32,7 @@ export const site: SiteConfig = {
     { label: "Contact", href: "/contact" },
   ],
   links: {
-    github: { label: "GitHub", href: "https://github.com/karthik-testauro" },
+    github: { label: "GitHub", href: "https://github.com/qatechlabs" },
     linkedin: { label: "LinkedIn", href: "https://www.linkedin.com/in/karthik-kodati" },
     email: "karthik@qatechlabs.com",
     resumePdf: pending(

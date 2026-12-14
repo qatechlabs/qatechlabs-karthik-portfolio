@@ -55,7 +55,7 @@ export default function ContactPage() {
                 className="text-paper-50 underline decoration-rose-500/60 underline-offset-4 hover:text-rose-200"
                 data-testid="contact-github"
               >
-                github.com/karthik-testauro<span className="sr-only"> (opens in a new tab)</span>
+                github.com/qatechlabs<span className="sr-only"> (opens in a new tab)</span>
               </a>
             </ContactRow>
             <ContactRow label="Location">{site.location}</ContactRow>
