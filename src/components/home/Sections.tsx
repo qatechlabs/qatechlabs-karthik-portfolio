@@ -9,6 +9,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { ArrowRight, ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
 import { TagList } from "@/components/ui/TagList";
+import { VerifiedText } from "@/components/ui/Pending";
 import { cn } from "@/lib/cn";
 
 /** Seconds a case study or capability stays open before the next one, scaled by its length. */
@@ -220,7 +221,12 @@ export function CareerSnapshot({ roles }: { roles: Role[] }) {
                 <span className="career-node" aria-hidden="true" />
                 <p className="font-display text-[1.1rem] font-semibold text-paper-50">{role.organisation}</p>
                 {role.client ? <p className="mt-0.5 text-sm text-rose-300">Client: {role.client}</p> : null}
-                <p className="mt-2 text-sm leading-relaxed text-mist-400">{role.summary}</p>
+                <p className="mt-2 font-mono text-[0.72rem] tracking-[0.08em] text-mist-400">
+                  <VerifiedText value={role.period} />
+                </p>
+                <p className="mt-1 text-sm leading-relaxed text-mist-300">
+                  <VerifiedText value={role.title} />
+                </p>
               </li>
             ))}
           </ol>

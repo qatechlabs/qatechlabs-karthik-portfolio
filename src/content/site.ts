@@ -33,8 +33,8 @@ export const site: SiteConfig = {
   ],
   links: {
     github: { label: "GitHub", href: "https://github.com/karthik-testauro" },
-    linkedin: pending("Add LinkedIn profile URL"),
-    email: pending("Add the public contact email address"),
+    linkedin: { label: "LinkedIn", href: "https://www.linkedin.com/in/karthik-kodati" },
+    email: "karthik@qatechlabs.com",
     resumePdf: pending(
       "Add the résumé PDF at public/resume/karthik-kodati-resume.pdf and set this path",
     ),

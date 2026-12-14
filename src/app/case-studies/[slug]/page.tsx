@@ -89,15 +89,15 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
             <h2 id="repo-title" className="font-mono text-[0.7rem] tracking-[0.18em] text-mist-500 uppercase">
               Repository and confidentiality
             </h2>
-            <div className="mt-3">
-              {isPending(study.repository) ? (
-                <VerifiedText value={study.repository} />
-              ) : (
+            {isPending(study.repository) ? (
+              <VerifiedText value={study.repository} />
+            ) : (
+              <div className="mt-3">
                 <ButtonLink href={study.repository.href} variant="secondary">
                   {study.repository.label}
                 </ButtonLink>
-              )}
-            </div>
+              </div>
+            )}
             <p className="mt-4 text-sm leading-relaxed text-mist-400">{study.confidentiality}</p>
           </section>
         </div>

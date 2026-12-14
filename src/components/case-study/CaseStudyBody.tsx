@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { isPending, type CaseStudy, type MediaSlot, type Verified } from "@/content";
-import { PendingNote, VerifiedText } from "@/components/ui/Pending";
+import { PendingNote, VerifiedText, showPending, visible } from "@/components/ui/Pending";
 import { Reveal } from "@/components/motion/Reveal";
 import { TagList } from "@/components/ui/TagList";
 import { PipelineFlow } from "./PipelineFlow";
@@ -22,17 +22,18 @@ type SectionId = (typeof caseStudySections)[number]["id"];
 
 /** Which sections have content for this study (empty sections are skipped). */
 export function sectionsFor(study: CaseStudy) {
+  const media = study.media.filter((m) => showPending || m.src);
   const has: Record<SectionId, boolean> = {
-    problem: study.problem.length > 0,
-    constraints: study.constraints.length > 0,
-    approach: study.approach.length > 0,
+    problem: visible(study.problem).length > 0,
+    constraints: visible(study.constraints).length > 0,
+    approach: visible(study.approach).length > 0,
     architecture: study.architecture.length > 0,
     components: study.components.length > 0,
     decisions: study.decisions.length > 0,
     integrations: study.integrations.length > 0,
-    evidence: study.media.length > 0 || Boolean(study.code),
-    outcomes: study.outcomes.length > 0,
-    lessons: study.lessons.length > 0,
+    evidence: media.length > 0 || Boolean(study.code),
+    outcomes: visible(study.outcomes).length > 0,
+    lessons: visible(study.lessons).length > 0,
   };
   return caseStudySections.filter((section) => has[section.id]);
 }
@@ -107,9 +108,9 @@ function MediaFrame({ slot }: { slot: MediaSlot }) {
 export function CaseStudyBody({ study }: { study: CaseStudy }) {
   const sections = sectionsFor(study);
   const render: Record<SectionId, () => ReactNode> = {
-    problem: () => <Paragraphs items={study.problem} />,
-    constraints: () => <Bullets items={study.constraints} />,
-    approach: () => <Bullets items={study.approach} />,
+    problem: () => <Paragraphs items={visible(study.problem)} />,
+    constraints: () => <Bullets items={visible(study.constraints)} />,
+    approach: () => <Bullets items={visible(study.approach)} />,
     architecture: () => <PipelineFlow stages={study.architecture} />,
     components: () => (
       <dl className="grid gap-px overflow-hidden rounded-xl border border-paper-100/[0.08] bg-paper-100/[0.08] sm:grid-cols-2">
@@ -147,14 +148,14 @@ export function CaseStudyBody({ study }: { study: CaseStudy }) {
           </figure>
         ) : null}
         <div className="grid gap-4 sm:grid-cols-2">
-          {study.media.map((slot) => (
+          {study.media.filter((m) => showPending || m.src).map((slot) => (
             <MediaFrame key={slot.title} slot={slot} />
           ))}
         </div>
       </div>
     ),
-    outcomes: () => <Bullets items={study.outcomes} />,
-    lessons: () => <Bullets items={study.lessons} />,
+    outcomes: () => <Bullets items={visible(study.outcomes)} />,
+    lessons: () => <Bullets items={visible(study.lessons)} />,
   };
 
   return (

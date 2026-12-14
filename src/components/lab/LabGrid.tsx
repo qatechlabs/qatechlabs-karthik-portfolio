@@ -5,7 +5,6 @@ import { useState } from "react";
 import { isPending, type LabEntry, type LabStatus } from "@/content/types";
 import { Spotlight } from "@/components/motion/Spotlight";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { VerifiedText } from "@/components/ui/Pending";
 import { TagList } from "@/components/ui/TagList";
 import { cn } from "@/lib/cn";
 
@@ -83,7 +82,7 @@ export function LabGrid({ entries, labels }: { entries: LabEntry[]; labels: Reco
               <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-8">
                 <TagList items={entry.stack} label={`${entry.title} stack`} />
                 {isPending(entry.repository) ? (
-                  <VerifiedText value={entry.repository} />
+                  <span className="text-sm text-mist-500">Repository not public yet</span>
                 ) : (
                   <ButtonLink href={entry.repository.href} variant="secondary">
                     {entry.repository.label}

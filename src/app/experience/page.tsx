@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { credentials, isPending, roles, site } from "@/content";
+import { credentials, education, roles, site } from "@/content";
 import { ArrowRight, ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { PendingNote, VerifiedText } from "@/components/ui/Pending";
+import { VerifiedText } from "@/components/ui/Pending";
 import { Reveal } from "@/components/motion/Reveal";
 import { TimelineLine } from "@/components/motion/TimelineLine";
 import { TagList } from "@/components/ui/TagList";
@@ -12,7 +12,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Experience",
-  description: `Career timeline for ${site.name}: Zensar Technologies, Mphasis (JPMorgan Chase), SMARTnCODE, Exaze, and Progment.`,
+  description: `Career timeline for ${site.name}: Zensar Technologies, Exaze, SMARTnCODE, Mphasis (JPMorgan Chase), and Progment.`,
   path: "/experience",
 });
 
@@ -73,7 +73,26 @@ export default function ExperiencePage() {
           <h2 id="credentials-title" className="font-display text-2xl text-paper-50">
             Certifications and education
           </h2>
-          <div className="mt-4">{isPending(credentials) ? <PendingNote note={credentials.note} /> : null}</div>
+          <div className="mt-6 grid gap-8 md:grid-cols-[1fr_1.4fr]">
+            <div>
+              <h3 className="text-sm font-medium text-mist-400">Education</h3>
+              <p className="mt-2 text-paper-50">{education.degree}</p>
+              <p className="mt-1 text-mist-300">{education.school}</p>
+              <p className="mt-1 font-mono text-[0.72rem] tracking-[0.12em] text-mist-400">{education.period}</p>
+            </div>
+            <div>
+              <h3 className="text-sm font-medium text-mist-400">Certifications</h3>
+              <ul className="mt-2 divide-y divide-paper-100/[0.06]">
+                {credentials.map((c) => (
+                  <li key={c.name} className="flex flex-wrap items-baseline gap-x-4 gap-y-1 py-2.5">
+                    <span className="w-12 font-mono text-[0.72rem] tracking-[0.12em] text-mist-400">{c.year}</span>
+                    <span className="text-paper-50">{c.name}</span>
+                    <span className="text-mist-400">{c.issuer}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </section>
       </Container>
     </>

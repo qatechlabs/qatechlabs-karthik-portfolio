@@ -27,7 +27,7 @@ export default function HomePage() {
       <Walkthrough scenes={scenes} />
       <WorkSection stats={stats} studies={featuredCaseStudies} />
       <CapabilitiesSection capabilities={capabilities} />
-      <CareerSnapshot roles={roles} />
+      <CareerSnapshot roles={roles.filter((r) => r.slug !== "qatechlabs")} />
       <Guide />
     </>
   );
