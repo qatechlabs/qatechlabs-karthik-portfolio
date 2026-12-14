@@ -13,7 +13,7 @@ export function IntroButton({ className }: { className?: string }) {
       data-testid="cta-intro"
       onClick={() => void speak(guide.intro, { open: true })}
       className={cn(
-        "inline-flex min-h-11 items-center justify-center gap-2.5 rounded-full border border-rose-500/40 bg-burgundy-900/30 px-5 text-[0.95rem] font-medium text-rose-100 transition-colors hover:border-rose-400 hover:bg-burgundy-900/50",
+        "inline-flex min-h-11 items-center justify-center gap-2.5 rounded-full border border-violet-400/45 bg-burgundy-900/40 px-5 text-[0.95rem] font-medium text-paper-50 transition-colors hover:border-violet-300 hover:bg-burgundy-900/70",
         className,
       )}
     >
@@ -21,7 +21,7 @@ export function IntroButton({ className }: { className?: string }) {
         {[0, 1, 2, 3].map((i) => (
           <span
             key={i}
-            className={cn("w-[2px] rounded-full bg-rose-300", speaking ? "guide-bar" : "h-1.5")}
+            className={cn("w-[2px] rounded-full bg-violet-300", speaking ? "guide-bar" : "h-1.5")}
             style={speaking ? { animationDelay: `${i * 0.12}s` } : undefined}
           />
         ))}

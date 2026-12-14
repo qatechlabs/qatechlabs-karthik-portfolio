@@ -5,7 +5,6 @@ import { useState } from "react";
 import { isPending, type LabEntry, type LabStatus } from "@/content/types";
 import { Spotlight } from "@/components/motion/Spotlight";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { VerifiedText } from "@/components/ui/Pending";
 import { TagList } from "@/components/ui/TagList";
 import { cn } from "@/lib/cn";
 
@@ -47,7 +46,7 @@ export function LabGrid({ entries, labels }: { entries: LabEntry[]; labels: Reco
                 <motion.span layoutId="lab-filter" className="absolute inset-0 -z-10 rounded-full bg-rose-400" transition={{ type: "spring", stiffness: 380, damping: 32 }} />
               ) : null}
               {option.label}
-              <span className={cn("font-mono text-[0.7rem]", active ? "text-navy-900/70" : "text-mist-500")}>{option.count}</span>
+              <span className={cn("text-[0.7rem]", active ?"text-navy-900/70":"text-mist-500")}>{option.count}</span>
             </button>
           );
         })}
@@ -67,7 +66,7 @@ export function LabGrid({ entries, labels }: { entries: LabEntry[]; labels: Reco
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
               className="flex flex-col rounded-[1.25rem] border border-paper-100/[0.08] bg-navy-900/70 p-7 transition-colors hover:border-rose-500/30 sm:p-8"
             >
-              <span className={cn("self-start rounded-full border px-3 py-1 font-mono text-[0.65rem] tracking-[0.16em] uppercase", statusStyle[entry.status])}>
+              <span className={cn("self-start rounded-full border px-3 py-1 text-[0.65rem]", statusStyle[entry.status])}>
                 {labels[entry.status]}
               </span>
               <h2 className="mt-6 font-display text-[1.75rem] leading-tight text-paper-50">{entry.title}</h2>
@@ -83,7 +82,7 @@ export function LabGrid({ entries, labels }: { entries: LabEntry[]; labels: Reco
               <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-8">
                 <TagList items={entry.stack} label={`${entry.title} stack`} />
                 {isPending(entry.repository) ? (
-                  <VerifiedText value={entry.repository} />
+                  <span className="text-sm text-mist-500">Repository not public yet</span>
                 ) : (
                   <ButtonLink href={entry.repository.href} variant="secondary">
                     {entry.repository.label}

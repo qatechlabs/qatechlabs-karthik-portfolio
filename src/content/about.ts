@@ -1,5 +1,3 @@
-import { pending } from "./types";
-
 /**
  * About page copy. Facts come from Karthik's brief and public GitHub profile.
  */
@@ -29,5 +27,6 @@ export const about = {
       body: "Flaky tests are defects. A quality gate is only useful when the team trusts it.",
     },
   ],
-  portrait: pending("Add a professional portrait at public/media/portrait.jpg (4:5, at least 800×1000)"),
+  // Same photo Karthik uses on the About page of www.qatechlabs.com.
+  portrait: { src: "/media/portrait.jpg", alt: "Karthik Kodati", width: 900, height: 900 },
 };

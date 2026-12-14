@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { isPending, type CaseStudy, type MediaSlot, type Verified } from "@/content";
-import { PendingNote, VerifiedText } from "@/components/ui/Pending";
+import { PendingNote, VerifiedText, showPending, visible } from "@/components/ui/Pending";
 import { Reveal } from "@/components/motion/Reveal";
 import { TagList } from "@/components/ui/TagList";
 import { PipelineFlow } from "./PipelineFlow";
@@ -22,17 +22,18 @@ type SectionId = (typeof caseStudySections)[number]["id"];
 
 /** Which sections have content for this study (empty sections are skipped). */
 export function sectionsFor(study: CaseStudy) {
+  const media = study.media.filter((m) => showPending || m.src);
   const has: Record<SectionId, boolean> = {
-    problem: study.problem.length > 0,
-    constraints: study.constraints.length > 0,
-    approach: study.approach.length > 0,
+    problem: visible(study.problem).length > 0,
+    constraints: visible(study.constraints).length > 0,
+    approach: visible(study.approach).length > 0,
     architecture: study.architecture.length > 0,
     components: study.components.length > 0,
     decisions: study.decisions.length > 0,
     integrations: study.integrations.length > 0,
-    evidence: study.media.length > 0 || Boolean(study.code),
-    outcomes: study.outcomes.length > 0,
-    lessons: study.lessons.length > 0,
+    evidence: media.length > 0 || Boolean(study.code),
+    outcomes: visible(study.outcomes).length > 0,
+    lessons: visible(study.lessons).length > 0,
   };
   return caseStudySections.filter((section) => has[section.id]);
 }
@@ -40,7 +41,7 @@ export function sectionsFor(study: CaseStudy) {
 function Section({ id, label, index, children }: { id: string; label: string; index: number; children: ReactNode }) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-28 border-t border-paper-100/[0.08] py-12 first:border-t-0 first:pt-0">
-      <p className="font-mono text-[0.7rem] tracking-[0.18em] text-rose-400/80" aria-hidden="true">
+      <p className="text-[0.7rem] text-rose-400/80" aria-hidden="true">
         {String(index + 1).padStart(2, "0")}
       </p>
       <h2 id={`${id}-title`} className="mt-3 font-display text-[2rem] leading-tight text-paper-50">
@@ -98,7 +99,7 @@ function MediaFrame({ slot }: { slot: MediaSlot }) {
       )}
       <figcaption className="flex items-center justify-between gap-3 border-t border-paper-100/[0.07] px-4 py-3 text-sm">
         <span className="text-paper-100">{slot.title}</span>
-        <span className="font-mono text-[0.65rem] tracking-[0.14em] text-mist-500 uppercase">{mediaKindLabel[slot.kind]}</span>
+        <span className="text-[0.65rem] text-mist-500">{mediaKindLabel[slot.kind]}</span>
       </figcaption>
     </figure>
   );
@@ -107,9 +108,9 @@ function MediaFrame({ slot }: { slot: MediaSlot }) {
 export function CaseStudyBody({ study }: { study: CaseStudy }) {
   const sections = sectionsFor(study);
   const render: Record<SectionId, () => ReactNode> = {
-    problem: () => <Paragraphs items={study.problem} />,
-    constraints: () => <Bullets items={study.constraints} />,
-    approach: () => <Bullets items={study.approach} />,
+    problem: () => <Paragraphs items={visible(study.problem)} />,
+    constraints: () => <Bullets items={visible(study.constraints)} />,
+    approach: () => <Bullets items={visible(study.approach)} />,
     architecture: () => <PipelineFlow stages={study.architecture} />,
     components: () => (
       <dl className="grid gap-px overflow-hidden rounded-xl border border-paper-100/[0.08] bg-paper-100/[0.08] sm:grid-cols-2">
@@ -138,7 +139,7 @@ export function CaseStudyBody({ study }: { study: CaseStudy }) {
           <figure className="overflow-hidden rounded-xl border border-paper-100/10 bg-ink">
             <figcaption className="flex flex-wrap items-center justify-between gap-2 border-b border-paper-100/[0.07] px-4 py-3">
               <span className="text-sm text-paper-100">{study.code.title}</span>
-              <span className="font-mono text-[0.65rem] tracking-[0.14em] text-rose-300 uppercase">Illustrative</span>
+              <span className="text-[0.65rem] text-rose-300">Illustrative</span>
             </figcaption>
             <pre className="max-w-full overflow-x-auto p-5 font-mono text-[0.8rem] leading-relaxed text-paper-100" tabIndex={0} aria-label={`${study.code.title} code sample`}>
               <code>{study.code.code}</code>
@@ -147,14 +148,14 @@ export function CaseStudyBody({ study }: { study: CaseStudy }) {
           </figure>
         ) : null}
         <div className="grid gap-4 sm:grid-cols-2">
-          {study.media.map((slot) => (
+          {study.media.filter((m) => showPending || m.src).map((slot) => (
             <MediaFrame key={slot.title} slot={slot} />
           ))}
         </div>
       </div>
     ),
-    outcomes: () => <Bullets items={study.outcomes} />,
-    lessons: () => <Bullets items={study.lessons} />,
+    outcomes: () => <Bullets items={visible(study.outcomes)} />,
+    lessons: () => <Bullets items={visible(study.lessons)} />,
   };
 
   return (

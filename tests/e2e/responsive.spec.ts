@@ -21,11 +21,11 @@ test.describe("no horizontal overflow", () => {
   }
 });
 
-test("desktop nav is hidden and menu button shown on small screens", async ({ page, isMobile }) => {
+test("small screens show the links in a sideways row instead of a menu", async ({ page, isMobile }) => {
   test.skip(!isMobile, "Mobile only");
   await page.goto("/");
   await expect(page.getByRole("navigation", { name: "Primary" })).toBeHidden();
-  await expect(page.getByRole("button", { name: "Open menu" })).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Sections" })).toBeVisible();
 });
 
 test("reduced motion renders content in its final state", async ({ browser }) => {

@@ -33,9 +33,9 @@ export const ink = {
 };
 
 export const mono = {
-  fontFamily: "var(--font-mono)",
-  fontSize: 11,
-  letterSpacing: "0.12em",
+  fontFamily: "var(--font-sans)",
+  fontSize: 12,
+  fontWeight: 600,
 } as const;
 
 export const sans = {

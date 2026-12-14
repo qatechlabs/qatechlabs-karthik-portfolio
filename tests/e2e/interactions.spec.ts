@@ -3,56 +3,54 @@ import { confidenceStack } from "../../src/content/home";
 import { labEntries } from "../../src/content/lab";
 import { walkthrough } from "../../src/content/walkthrough";
 
+/** The homepage walkthrough starts after the stack, which the first screen already builds. */
+const scenes = walkthrough.filter((scene) => scene.id !== "stack");
+
 test.describe("guided walkthrough", () => {
-  test("scenes change as the visitor moves through, and diagrams build", async ({ page }) => {
+  test("each scene shows its narration and link, and the last diagram finishes", async ({ page }) => {
     await page.goto("/");
     const section = page.getByTestId("walkthrough");
-    await expect(section).toHaveAttribute("data-scene", walkthrough[0].id);
-    await expect(page.getByTestId("walkthrough-narration")).toContainText(walkthrough[0].title);
-
-    const box = await section.boundingBox();
-    const viewport = page.viewportSize()!;
-    const perScene = (box!.height - viewport.height) / walkthrough.length;
-
-    for (let i = 1; i < walkthrough.length; i++) {
-      await page.evaluate((top) => window.scrollTo(0, top), box!.y + perScene * i + 10);
-      await expect(section).toHaveAttribute("data-scene", walkthrough[i].id);
-      await expect(page.getByTestId("walkthrough-narration")).toContainText(walkthrough[i].title);
-      await expect(page.getByTestId("walkthrough-link")).toHaveAttribute("href", walkthrough[i].link!.href);
+    await section.scrollIntoViewIfNeeded();
+    await expect(section).toHaveAttribute("data-scene", scenes[0].id);
+    for (let i = 0; i < scenes.length; i++) {
+      await page.getByRole("button", { name: `Scene ${i + 1}: ${scenes[i].kicker}` }).click();
+      await expect(section).toHaveAttribute("data-scene", scenes[i].id);
+      await expect(page.getByTestId("walkthrough-narration")).toContainText(scenes[i].title);
+      await expect(page.getByTestId("walkthrough-link")).toHaveAttribute("href", scenes[i].link!.href);
     }
-
-    // At the end of the last scene the final diagram is fully drawn.
-    await page.evaluate((top) => window.scrollTo(0, top), box!.y + box!.height - viewport.height);
-    const lastPane = page.locator(`[data-scene-pane="${walkthrough[walkthrough.length - 1].id}"]`);
-    const finalLabel = lastPane.getByText("NO MODEL IN THE VERDICT");
+    // Let the last scene play on: its diagram builds to the end.
+    await page.mouse.move(0, 0);
+    await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+    const lastPane = page.locator(`[data-scene-pane="${scenes[scenes.length - 1].id}"]`);
+    const finalLabel = lastPane.getByText("No model in the verdict");
     await expect
-      .poll(async () => Number(await finalLabel.evaluate((el) => getComputedStyle(el).opacity)), { timeout: 5000 })
+      .poll(async () => Number(await finalLabel.evaluate((el) => getComputedStyle(el).opacity)), { timeout: 15000 })
       .toBeGreaterThan(0.95);
   });
 
-  test("scene dots jump to a scene and arrow keys step through", async ({ page, isMobile }) => {
+  test("scene bar jumps to a scene and arrow keys step through", async ({ page, isMobile }) => {
     await page.goto("/");
     const section = page.getByTestId("walkthrough");
-    await page.getByRole("button", { name: `Scene 3: ${walkthrough[2].kicker}` }).click();
-    await expect(section).toHaveAttribute("data-scene", walkthrough[2].id, { timeout: 5000 });
+    await page.getByRole("button", { name: `Scene 3: ${scenes[2].kicker}` }).click();
+    await expect(section).toHaveAttribute("data-scene", scenes[2].id, { timeout: 5000 });
 
     test.skip(isMobile, "Keyboard stepping on desktop");
     await page.getByRole("group", { name: /Scene 3 of/ }).focus();
     await page.keyboard.press("ArrowRight");
-    await expect(section).toHaveAttribute("data-scene", walkthrough[3].id, { timeout: 5000 });
+    await expect(section).toHaveAttribute("data-scene", scenes[3].id, { timeout: 5000 });
   });
 
-  test("play advances the walkthrough and manual input pauses it", async ({ page }) => {
+  test("it plays by itself, and Pause stops it", async ({ page }) => {
     await page.goto("/");
+    const section = page.getByTestId("walkthrough");
+    await section.scrollIntoViewIfNeeded();
+    await page.mouse.move(0, 0);
     const play = page.getByTestId("walkthrough-play");
-    await play.click();
     await expect(play).toHaveAttribute("aria-pressed", "true");
-    await expect(play).toHaveText(/Pause/);
-    await expect
-      .poll(async () => page.getByTestId("walkthrough").getAttribute("data-scene"), { timeout: 15000 })
-      .toBe(walkthrough[1].id);
-    await page.mouse.wheel(0, 10);
+    await expect.poll(async () => section.getAttribute("data-scene"), { timeout: 20000 }).toBe(scenes[1].id);
+    await play.click();
     await expect(play).toHaveAttribute("aria-pressed", "false");
+    await expect(play).toHaveText(/Play/);
   });
 
   test("reduced motion shows every scene in sequence with finished diagrams", async ({ browser }) => {
@@ -60,10 +58,10 @@ test.describe("guided walkthrough", () => {
     const page = await context.newPage();
     await page.goto("/");
     const section = page.getByTestId("walkthrough");
-    for (const scene of walkthrough) {
+    for (const scene of scenes) {
       await expect(section.getByRole("heading", { level: 3, name: scene.title })).toBeVisible();
     }
-    await expect(section.getByText("NO MODEL IN THE VERDICT")).toHaveCSS("opacity", "1");
+    await expect(section.getByText("No model in the verdict")).toHaveCSS("opacity", "1");
     await context.close();
   });
 });
@@ -93,7 +91,7 @@ test.describe("interactive confidence stack", () => {
 
 test("stats count up to their real values", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("heading", { name: "Scale of work" }).scrollIntoViewIfNeeded();
+  await page.getByText("reported reduction in test execution time").scrollIntoViewIfNeeded();
   await expect(page.getByText("40%", { exact: true })).toBeVisible({ timeout: 5000 });
   await expect(page.getByText("9+", { exact: true })).toBeVisible();
 });

@@ -51,8 +51,8 @@ export function StackScene({ progress }: SceneProps) {
       {/* Release confidence */}
       <motion.g style={{ opacity: done }}>
         <rect x={X} y={yFor(count - 1) - 54} width={W} height={34} rx={17} fill={ink.panelDeep} stroke={ink.rose} strokeWidth={1.5} />
-        <text x={X + W / 2} y={yFor(count - 1) - 32} textAnchor="middle" fill={ink.rose} style={{ ...mono, letterSpacing: "0.22em" }}>
-          RELEASE CONFIDENCE
+        <text x={X + W / 2} y={yFor(count - 1) - 32} textAnchor="middle" fill={ink.rose} style={{ ...mono }}>
+          Release confidence
         </text>
       </motion.g>
     </svg>

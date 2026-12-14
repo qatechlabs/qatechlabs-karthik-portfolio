@@ -38,7 +38,7 @@ export function TocNav({ sections }: { sections: { id: string; label: string }[]
 
   return (
     <nav aria-label="On this page" className="sticky top-28">
-      <p className="font-mono text-[0.68rem] tracking-[0.18em] text-mist-500 uppercase">On this page</p>
+      <p className="text-[0.68rem] text-mist-500">On this page</p>
       <ol className="mt-4 space-y-1 border-l border-paper-100/[0.08] text-sm">
         {sections.map((section, index) => {
           const active = section.id === current;
@@ -52,7 +52,7 @@ export function TocNav({ sections }: { sections: { id: string; label: string }[]
                   active ? "border-rose-400 text-paper-50" : "border-transparent text-mist-400 hover:text-paper-100",
                 )}
               >
-                <span className={cn("font-mono text-[0.65rem] transition-colors", active ? "text-rose-400" : "text-mist-500")}>
+                <span className={cn("text-[0.65rem] transition-colors", active ?"text-rose-400":"text-mist-500")}>
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 {section.label}

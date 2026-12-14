@@ -29,7 +29,7 @@ export function FrameworkScene({ progress }: SceneProps) {
         <TenantLayer key={tenant} label={tenant} i={i} step={tenantStep} />
       ))}
       <motion.text x={gridX + cols * (cell.w + cell.gap) - 6} y={gridY - 46} textAnchor="end" fill={ink.mono} style={{ ...mono, opacity: tenantStep }}>
-        TENANTS · {tenants.map((t) => t.toUpperCase()).join(" · ")}
+        Tenants · {tenants.join(" · ")}
       </motion.text>
       {countries.map((country, i) => (
         <CountryCell key={country} label={country} i={i} fan={fan} run={run} />
@@ -41,7 +41,7 @@ export function FrameworkScene({ progress }: SceneProps) {
       <motion.g style={{ opacity: test, x: testX }}>
         <rect x={30} y={212} width={120} height={76} rx={10} fill={ink.panelDeep} stroke={ink.rose} strokeWidth={1.25} />
         <text x={44} y={236} fill={ink.rose} style={mono}>
-          TEST
+          Test
         </text>
         <text x={44} y={258} fill={ink.text} style={sans} fontWeight={500}>
           hire an employee
@@ -55,7 +55,7 @@ export function FrameworkScene({ progress }: SceneProps) {
         <BrowserLane key={browser} label={browser} i={i} run={run} />
       ))}
       <motion.text x={413} y={470} textAnchor="middle" fill={ink.rose} style={{ ...mono, opacity: runLabel }}>
-        EVERY COUNTRY · EVERY TENANT · IN PARALLEL
+        Every country · every tenant · in parallel
       </motion.text>
     </svg>
   );
@@ -103,7 +103,7 @@ function BrowserLane({ label, i, run }: { label: string; i: number; run: MotionV
   return (
     <g>
       <motion.text x={250} y={y + 4} fill={ink.mono} style={{ ...mono, opacity: run }}>
-        {label.toUpperCase()}
+        {label}
       </motion.text>
       <motion.rect x={340} y={y - 4} width={236} height={8} rx={4} fill={ink.panel} style={{ opacity: run }} />
       <motion.rect x={340} y={y - 4} width={236} height={8} rx={4} fill={ink.rose} style={{ scaleX: fill, transformOrigin: "340px 0px" }} />

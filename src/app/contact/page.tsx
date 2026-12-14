@@ -26,7 +26,7 @@ export default function ContactPage() {
       />
       <Container className="grid gap-12 py-20 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
         <div>
-          <h2 className="font-mono text-[0.72rem] tracking-[0.18em] text-mist-500 uppercase">Reach me</h2>
+          <h2 className="text-[0.72rem] text-mist-500">Reach me</h2>
           <ul className="mt-6 divide-y divide-paper-100/[0.08] border-y border-paper-100/[0.08]">
             <ContactRow label="Email">
               {email ? (
@@ -55,7 +55,7 @@ export default function ContactPage() {
                 className="text-paper-50 underline decoration-rose-500/60 underline-offset-4 hover:text-rose-200"
                 data-testid="contact-github"
               >
-                github.com/karthik-testauro<span className="sr-only"> (opens in a new tab)</span>
+                github.com/qatechlabs<span className="sr-only"> (opens in a new tab)</span>
               </a>
             </ContactRow>
             <ContactRow label="Location">{site.location}</ContactRow>
@@ -97,7 +97,7 @@ export default function ContactPage() {
 function ContactRow({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <li className="grid gap-1 py-5 sm:grid-cols-[9rem_1fr] sm:items-baseline">
-      <span className="font-mono text-[0.7rem] tracking-[0.16em] text-mist-500 uppercase">{label}</span>
+      <span className="text-[0.7rem] text-mist-500">{label}</span>
       <span className="text-paper-100">{children}</span>
     </li>
   );

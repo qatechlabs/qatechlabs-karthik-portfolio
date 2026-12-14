@@ -19,11 +19,11 @@ export const caseStudies: CaseStudy[] = [
     domain: "Enterprise HCM, Payroll, Finance, and Integrations",
     summary:
       "Architecture of a scalable Playwright and TypeScript framework covering Workday HCM, Payroll, Finance, and Integrations across countries and tenants.",
-    role: pending("Confirm your role on this engagement (e.g. framework architect, automation lead)"),
-    period: pending("Add engagement dates"),
-    stack: ["Playwright", "TypeScript", "Workday", "REST", "SOAP", "CI/CD"],
+    role: "Technical Specialist (Senior SDET, Test Automation)",
+    period: "Oct 2025 – Sep 2026",
+    stack: ["Playwright", "TypeScript", "Workday", "REST", "SOAP", "GitHub Actions", "Docker", "SonarQube"],
     featured: true,
-    headline: pending("Add one verified headline outcome (e.g. regression cycle time, coverage, countries supported)"),
+    headline: "Full regression cut from 120 to 40 minutes (67%)",
     problem: [
       "A global Workday programme spans HCM, Payroll, Finance, and Integrations. Each area changes on its own release cadence, and each country brings its own rules, data, and configuration.",
       "Regression coverage has to keep pace with those changes without a separate suite for every country and tenant.",
@@ -89,9 +89,11 @@ export const caseStudies: CaseStudy[] = [
       { label: "Evidence", items: ["Reports", "Traces", "API results"] },
     ],
     outcomes: [
-      pending("Add verified outcome: regression execution time before and after"),
-      pending("Add verified outcome: number of countries or tenants covered"),
-      pending("Add verified outcome: adoption (teams or engineers contributing tests)"),
+      "Full regression cut from 120 to 40 minutes (67%) with 6 local and 4 CI workers across Chromium, Firefox and WebKit.",
+      "650 tests across 180 spec files covering 6 countries and 8 tenants from one configuration-driven codebase.",
+      "UI login removed from every test through global auth setup with storageState reuse and automatic session regeneration.",
+      "Every merge gated in GitHub Actions: smoke on every PR, nightly regression on Docker agents, SonarQube gate.",
+      "8 engineers across 5 squads contributing; 4 mentored to independent framework ownership.",
     ],
     lessons: [
       pending("Add a lesson learned from this engagement, in your own words"),
@@ -151,11 +153,11 @@ test("hire an employee", async ({ page, profile }) => {
     domain: "Financial services, event-driven architecture",
     summary:
       "QA leadership for financial systems built on Kafka event streams, using observability data and automated quality gates to keep releases trustworthy.",
-    role: pending("Confirm your role (e.g. QA lead)"),
-    period: pending("Add engagement dates"),
-    stack: ["Kafka", "Splunk", "Dynatrace", "SonarQube", "CI/CD"],
+    role: "Lead Automation Test Engineer",
+    period: "Apr 2022 – Feb 2023",
+    stack: ["Kafka", "Cassandra", "Splunk", "Dynatrace", "Selenium", "Cucumber", "SonarQube"],
     featured: true,
-    headline: pending("Add one verified, non-confidential headline outcome"),
+    headline: "Event flows checked for ordering, payload and downstream effect",
     problem: [
       "In an event-driven financial system, a business transaction is a sequence of messages across services rather than a single request and response.",
       "Quality has to be proven across that sequence, and failures have to be traced to the service and message where they started.",
@@ -195,8 +197,9 @@ test("hire an employee", async ({ page, profile }) => {
       { label: "Signals", items: ["Splunk", "Dynatrace", "Quality gates"] },
     ],
     outcomes: [
-      pending("Add verified outcome: defect detection or escape rate, if shareable"),
-      pending("Add verified outcome: time to diagnose failures, if shareable"),
+      "Kafka event flows validated for message ordering, payload correctness and downstream processing, with defects isolated from event logs.",
+      "Backend state verified in Cassandra; Splunk and Dynatrace used for log analysis and defect detection under regulatory controls.",
+      "A Selenium Java and Cucumber BDD framework with SonarQube gates, giving business stakeholders living documentation.",
     ],
     lessons: [pending("Add a lesson learned from validating event-driven systems")],
     media: [
@@ -238,23 +241,31 @@ await expect
     domain: "Test automation strategy and delivery",
     summary:
       "Leadership of a test automation transformation with a reported 40% reduction in test execution time.",
-    role: pending("Confirm your role (e.g. test automation lead)"),
-    period: pending("Add engagement dates"),
-    stack: ["Test automation", "CI/CD"],
+    role: "Senior QA Lead",
+    period: "Mar 2023 – May 2024",
+    stack: ["Playwright", "TypeScript", "Selenium", "Cypress", "JMeter", "SonarQube"],
     featured: true,
-    headline: "Reported 40% reduction in test execution time",
+    headline: "40% less test execution time; first maintainable automation suite",
     problem: [
-      pending("Describe the starting point: how testing was done before the transformation"),
+      "QA on the company's in-house products was manual-first, and there was no maintainable automation suite to build on.",
     ],
-    constraints: [pending("Describe the constraints: team size, timeline, legacy tooling")],
-    approach: [pending("Describe the approach you led and the order of changes")],
+    constraints: [
+      "In-house products with their own release pace, so automation had to start paying back quickly.",
+      "No existing framework to extend: structure, conventions and tooling had to be set from scratch.",
+    ],
+    approach: [
+      "Wrote the first 200 automated cases in Playwright and TypeScript, Selenium and Cypress.",
+      "Designed hybrid and keyword-driven framework patterns with reusable components, so new cases reuse existing steps.",
+      "Added JMeter load tests and SonarQube analysis on the automation code itself.",
+    ],
     components: [],
     decisions: [],
     integrations: [],
     architecture: [],
     outcomes: [
-      "A reported 40% reduction in test execution time.",
-      pending("Add how the 40% was measured (baseline, suite, period)"),
+      "Test execution time cut by 40% through hybrid and keyword-driven framework design and reusable components.",
+      "200 automated cases: the company's first maintainable automation suite.",
+      "JMeter load test at 100 concurrent users: 1.4 s observed against a 3 s SLA.",
     ],
     lessons: [pending("Add a lesson learned from leading the transformation")],
     media: [
@@ -272,20 +283,22 @@ await expect
     slug: "mobile-release-quality",
     title: "Release-quality ownership for Android and iOS",
     organisation: "Exaze",
-    domain: "Mobile applications",
+    client: "Sumitomo Life Insurance (Vitality)",
+    domain: "Insurance, web and mobile applications",
     summary:
       "Android and iOS automation integrated with continuous integration, with ownership of test coverage and release quality.",
-    role: pending("Confirm your role"),
-    period: pending("Add engagement dates"),
-    stack: ["Android", "iOS", "Mobile automation", "CI"],
+    role: "Senior QA Automation Engineer (Automation Lead, web and mobile)",
+    period: "Jun 2024 – Sep 2025",
+    stack: ["Playwright", "TypeScript", "Appium", "AccelQ", "HeadSpin", "LambdaTest", "CI"],
     featured: false,
-    headline: pending("Add one verified headline outcome"),
+    headline: "510 of 600 regression cases automated (85%), all in CI",
     problem: [
       "Mobile releases ship to two platforms with different behaviour, and a defect that reaches users is slow to fix once a build is in the stores.",
     ],
     constraints: [
       "Two platforms, Android and iOS, each with its own tooling.",
-      pending("Add device coverage and release cadence constraints"),
+      "Tests run on real Android and iOS devices on HeadSpin and LambdaTest, not only emulators.",
+      "Manual testers needed to add coverage without breaking the suite.",
     ],
     approach: [
       "Automate coverage on both platforms.",
@@ -305,7 +318,11 @@ await expect
       { label: "CI", items: ["Per-build runs"] },
       { label: "Release", items: ["Coverage review", "Go / no-go"] },
     ],
-    outcomes: [pending("Add verified outcome for mobile release quality")],
+    outcomes: [
+      "510 of 600 regression cases automated (85%): 350 in AccelQ and 160 in Playwright plus Appium.",
+      "All automated cases running in CI.",
+      "Low-code and hybrid framework patterns that let manual testers add automated coverage.",
+    ],
     lessons: [pending("Add a lesson learned from mobile automation")],
     media: [
       {

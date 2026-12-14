@@ -38,7 +38,6 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
     <article>
       <ReadingProgress />
       <header className="relative overflow-hidden border-b border-paper-100/[0.07]">
-        <div aria-hidden="true" className="bg-blueprint absolute inset-0 opacity-70" />
         <Container className="relative pt-16 pb-16 sm:pt-24 sm:pb-20">
           <nav aria-label="Breadcrumb" className="text-sm text-mist-400">
             <Link href="/case-studies" className="hover:text-paper-50">
@@ -87,18 +86,18 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
           <CaseStudyBody study={study} />
 
           <section aria-labelledby="repo-title" className="mt-4 rounded-xl border border-paper-100/[0.08] bg-navy-900/60 p-6">
-            <h2 id="repo-title" className="font-mono text-[0.7rem] tracking-[0.18em] text-mist-500 uppercase">
+            <h2 id="repo-title" className="text-[0.7rem] text-mist-500">
               Repository and confidentiality
             </h2>
-            <div className="mt-3">
-              {isPending(study.repository) ? (
-                <VerifiedText value={study.repository} />
-              ) : (
+            {isPending(study.repository) ? (
+              <VerifiedText value={study.repository} />
+            ) : (
+              <div className="mt-3">
                 <ButtonLink href={study.repository.href} variant="secondary">
                   {study.repository.label}
                 </ButtonLink>
-              )}
-            </div>
+              </div>
+            )}
             <p className="mt-4 text-sm leading-relaxed text-mist-400">{study.confidentiality}</p>
           </section>
         </div>
@@ -111,7 +110,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
           data-testid="next-case-study"
         >
           <span>
-            <span className="block font-mono text-[0.7rem] tracking-[0.18em] text-mist-500 uppercase">Next case study</span>
+            <span className="block text-[0.7rem] text-mist-500">Next case study</span>
             <span className="mt-2 block font-display text-2xl text-paper-50 sm:text-3xl">{next.title}</span>
           </span>
           <ArrowRight className="size-6 text-rose-300 transition-transform group-hover:translate-x-1" />
@@ -124,7 +123,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
 function Meta({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <dt className="font-mono text-[0.68rem] tracking-[0.18em] text-mist-500 uppercase">{label}</dt>
+      <dt className="text-[0.68rem] text-mist-500">{label}</dt>
       <dd className="mt-2 text-paper-100">{children}</dd>
     </div>
   );
