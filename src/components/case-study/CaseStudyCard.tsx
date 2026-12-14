@@ -23,13 +23,13 @@ export function CaseStudyCard({
       data-testid="case-study-card"
       data-spotlight
       className={cn(
-        "group relative flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-paper-100/[0.08] bg-gradient-to-b from-navy-850/80 to-navy-900/60 p-7 transition-colors duration-300 hover:border-rose-500/40 sm:p-9",
+        "group relative flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-paper-100/[0.08] bg-navy-900 p-7 transition-colors duration-300 hover:border-rose-500/40 sm:p-9",
         size === "large" && "lg:p-12",
       )}
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -right-24 size-64 rounded-full bg-burgundy-800/30 blur-3xl transition-opacity duration-500 group-hover:opacity-100 lg:opacity-60"
+        className="hidden"
       />
       <div className="relative flex items-center justify-between font-mono text-[0.7rem] tracking-[0.18em] text-mist-500 uppercase">
         <span>Case study {String(index + 1).padStart(2, "0")}</span>
@@ -37,7 +37,7 @@ export function CaseStudyCard({
       </div>
       <Heading
         className={cn(
-          "relative mt-8 font-display font-normal tracking-tight text-paper-50",
+          "relative mt-8 font-display font-bold tracking-tight text-paper-50",
           size === "large" ? "max-w-2xl text-[2.1rem] leading-[1.1] sm:text-[2.6rem]" : "text-[1.75rem] leading-[1.15]",
         )}
       >

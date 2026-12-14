@@ -1,29 +1,29 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, IBM_Plex_Sans, Newsreader } from "next/font/google";
+import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
+import { SiteMotion } from "@/components/motion/SiteMotion";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { site } from "@/content";
 import "./globals.css";
 
-const display = Newsreader({
+// Same type as www.qatechlabs.com: Bricolage Grotesque for headings, Geist for text.
+const display = Bricolage_Grotesque({
   subsets: ["latin"],
-  variable: "--font-newsreader",
-  style: ["normal", "italic"],
+  variable: "--font-bricolage",
+  weight: ["500", "600", "700", "800"],
   display: "swap",
 });
 
-const sans = IBM_Plex_Sans({
+const sans = Geist({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-plex-sans",
+  variable: "--font-geist",
   display: "swap",
 });
 
-const mono = IBM_Plex_Mono({
+const mono = Geist_Mono({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-plex-mono",
+  variable: "--font-geist-mono",
   display: "swap",
 });
 
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#080f1d",
+  themeColor: "#000000",
   colorScheme: "dark",
 };
 
@@ -77,7 +77,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <MotionProvider>
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-rose-400 focus:px-5 focus:py-2.5 focus:text-navy-950"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-rose-300 focus:px-5 focus:py-2.5 focus:text-black"
         >
           Skip to content
         </a>
@@ -86,6 +86,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <SiteFooter />
+        <SiteMotion />
         </MotionProvider>
       </body>
     </html>

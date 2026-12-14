@@ -23,8 +23,8 @@ export function SectionHeading({
       <Tag
         id={id}
         className={cn(
-          "font-display font-normal tracking-tight text-paper-50",
-          Tag === "h1" ? "mt-5 text-display" : "mt-4 text-headline",
+          "font-display font-bold tracking-tight text-paper-50",
+          Tag === "h1" ? "mt-5 text-[clamp(2.4rem,1.3rem+3.4vw,4.4rem)] leading-[1]" : "mt-4 text-headline",
         )}
       >
         {title}

@@ -25,11 +25,11 @@ export const guide = {
   prompts: {
     open: "Meet the guide",
     introduce: "Introduce Karthik",
-    narrateOn: "Narrate as I scroll",
+    narrateOn: "Narrate the walkthrough",
     narrateOff: "Stop narrating",
     stop: "Stop",
     close: "Close the guide",
-    idle: "I can introduce Karthik, or narrate the walkthrough as you scroll.",
+    idle: "I can introduce Karthik, or narrate the walkthrough scene by scene.",
     unsupported: "Speech is not available in this browser, so I will show captions instead.",
   },
 };

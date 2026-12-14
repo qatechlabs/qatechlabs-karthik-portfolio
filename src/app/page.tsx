@@ -1,8 +1,10 @@
-import { capabilities, featuredCaseStudies, principles, roles, site, stats } from "@/content";
+import { capabilities, featuredCaseStudies, roles, site, stats } from "@/content";
 import { walkthrough } from "@/content/walkthrough";
+
+// The first screen already builds the confidence stack, so the walkthrough starts at the next scene.
+const scenes = walkthrough.filter((scene) => scene.id !== "stack");
 import { Hero } from "@/components/home/Hero";
-import { CapabilitiesSection, CareerSnapshot, ContactBand, FeaturedWork, PrinciplesSection } from "@/components/home/Sections";
-import { StatsBand } from "@/components/home/StatsBand";
+import { CapabilitiesSection, CareerSnapshot, WorkSection } from "@/components/home/Sections";
 import { Walkthrough } from "@/components/walkthrough/Walkthrough";
 import { Guide } from "@/components/guide/Guide";
 
@@ -22,13 +24,10 @@ export default function HomePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
       <Hero />
-      <Walkthrough scenes={walkthrough} />
-      <StatsBand stats={stats} />
-      <FeaturedWork studies={featuredCaseStudies} />
+      <Walkthrough scenes={scenes} />
+      <WorkSection stats={stats} studies={featuredCaseStudies} />
       <CapabilitiesSection capabilities={capabilities} />
-      <PrinciplesSection principles={principles} />
       <CareerSnapshot roles={roles} />
-      <ContactBand />
       <Guide />
     </>
   );

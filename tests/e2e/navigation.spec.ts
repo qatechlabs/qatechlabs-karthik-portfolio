@@ -24,26 +24,15 @@ test.describe("primary navigation", () => {
     }
   });
 
-  test("mobile menu opens, navigates, and closes", async ({ page, isMobile }) => {
+  test("on phones every link is visible without a menu, and navigates", async ({ page, isMobile }) => {
     test.skip(!isMobile, "Mobile navigation only");
     await page.goto("/");
-    const toggle = page.getByRole("button", { name: "Open menu" });
-    await expect(toggle).toHaveAttribute("aria-expanded", "false");
-    await toggle.click();
-    await expect(page.getByRole("button", { name: "Close menu" })).toHaveAttribute("aria-expanded", "true");
-    await page.getByRole("navigation", { name: "Mobile" }).getByRole("link", { name: "Case Studies" }).click();
+    await expect(page.getByRole("button", { name: /menu/i })).toHaveCount(0);
+    const row = page.getByRole("navigation", { name: "Sections" });
+    await expect(row).toBeVisible();
+    await row.getByRole("link", { name: "Case Studies", exact: true }).click();
     await expect(page).toHaveURL(/\/case-studies$/);
-    await expect(page.getByRole("navigation", { name: "Mobile" })).toBeHidden();
-  });
-
-  test("mobile menu closes with Escape and returns focus", async ({ page, isMobile }) => {
-    test.skip(!isMobile, "Mobile navigation only");
-    await page.goto("/");
-    await page.getByRole("button", { name: "Open menu" }).click();
-    await page.keyboard.press("Escape");
-    const toggle = page.getByRole("button", { name: "Open menu" });
-    await expect(toggle).toBeFocused();
-    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await expect(row.getByRole("link", { name: "Case Studies", exact: true })).toHaveAttribute("aria-current", "page");
   });
 
   test("home link in the header returns to the homepage", async ({ page }) => {

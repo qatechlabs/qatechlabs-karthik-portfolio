@@ -1,12 +1,11 @@
+import Image from "next/image";
 import { about, principles, site, skills } from "@/content";
 import { ArrowRight, ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { PendingNote } from "@/components/ui/Pending";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { pageMetadata } from "@/lib/seo";
 import { Reveal } from "@/components/motion/Reveal";
-import { isPending } from "@/content";
 
 export const metadata = pageMetadata({
   title: "About",
@@ -22,8 +21,17 @@ export default function AboutPage() {
       <Container className="grid gap-14 py-20 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 lg:py-28">
         <div>
           <div className="sticky top-28">
-            <div className="bg-blueprint flex aspect-[4/5] items-center justify-center overflow-hidden rounded-[1.5rem] border border-paper-100/10 bg-navy-900 p-6">
-              {isPending(about.portrait) ? <PendingNote note={about.portrait.note} /> : null}
+            {/* The glow behind the photo matches the About page on www.qatechlabs.com. */}
+            <div className="portrait relative mx-auto max-w-sm">
+              <div aria-hidden="true" className="portrait-glow" />
+              <Image
+                src={about.portrait.src}
+                alt={about.portrait.alt}
+                width={about.portrait.width}
+                height={about.portrait.height}
+                priority
+                className="relative aspect-square w-full rounded-[1.75rem] border border-paper-100/10 object-cover"
+              />
             </div>
             <dl className="mt-6 space-y-4 text-sm">
               <div className="flex justify-between gap-4 border-b border-paper-100/[0.07] pb-3">

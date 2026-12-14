@@ -6,7 +6,7 @@ type Variant = "primary" | "secondary" | "ghost";
 
 const styles: Record<Variant, string> = {
   primary:
-    "bg-rose-400 text-navy-950 hover:bg-rose-300 shadow-[0_1px_0_0_rgba(255,255,255,0.25)_inset,0_10px_30px_-12px_rgba(219,173,150,0.55)]",
+    "btn-grad",
   secondary:
     "border border-paper-100/20 text-paper-50 hover:border-rose-400/70 hover:bg-paper-50/[0.04]",
   ghost: "text-paper-100 underline-offset-[6px] decoration-rose-500/60 hover:underline px-0!",

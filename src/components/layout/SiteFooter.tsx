@@ -1,74 +1,107 @@
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { isPending, site } from "@/content";
+import { ArrowRight, ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
 import { emailHref, resumeLink } from "@/lib/links";
 
+const closing = ["Hiring", "a", "Lead", "SDET", "or", "Quality", "Engineering", "Architect?"];
+
+/**
+ * Footer in the style of www.qatechlabs.com: the closing invitation in a panel with a travelling
+ * light border, the links beside it, and a Hyderabad clock. It also carries the page's closing
+ * call, so pages do not repeat a separate contact band.
+ */
 export function SiteFooter() {
   const email = emailHref();
   const linkedin = site.links.linkedin;
   const resume = resumeLink();
 
   return (
-    <footer className="no-print mt-auto border-t border-paper-100/[0.07] bg-ink/60">
-      <Container className="grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr]">
-        <div>
-          <p className="font-display text-3xl text-paper-50">{site.brand}</p>
-          <p className="mt-3 max-w-sm text-sm leading-relaxed text-mist-400">
-            {site.name} · {site.role} · {site.location}
+    <footer className="ft3 no-print mt-auto" data-ft3>
+      <Container>
+        <div className="ft3-main">
+          <div className="ft3-pan">
+            <div>
+              <h2 className="ft3-t" aria-label={closing.join(" ")}>
+                {closing.map((w, i) => (
+                  <span key={w} aria-hidden="true" style={{ "--i": i } as CSSProperties}>
+                    {w}{" "}
+                  </span>
+                ))}
+              </h2>
+              <p className="mt-4 max-w-lg leading-relaxed text-mist-300">
+                I&rsquo;m interested in senior roles where test architecture, delivery quality, and hands-on
+                engineering all matter.
+              </p>
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <ButtonLink href="/contact" testId="cta-contact-band">
+                  Get in touch <ArrowRight />
+                </ButtonLink>
+                <ButtonLink href={resume.href} download={resume.download} variant="secondary">
+                  {resume.download ? "Download résumé" : "Printable résumé"}
+                </ButtonLink>
+              </div>
+            </div>
+          </div>
+
+          <div className="ft3-grid">
+            <nav aria-label="Footer">
+              <h3>Site</h3>
+              <ul>
+                {site.nav.map((item) => (
+                  <li key={item.href}>
+                    <Link href={item.href}>{item.label}</Link>
+                  </li>
+                ))}
+                <li>
+                  <Link href="/resume">Résumé</Link>
+                </li>
+              </ul>
+            </nav>
+            <nav aria-label="Elsewhere">
+              <h3>Elsewhere</h3>
+              <ul>
+                <li>
+                  <a href={site.links.github.href} target="_blank" rel="noopener noreferrer">
+                    GitHub<span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </li>
+                {!isPending(linkedin) ? (
+                  <li>
+                    <a href={linkedin.href} target="_blank" rel="noopener noreferrer">
+                      LinkedIn<span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  </li>
+                ) : null}
+                {email ? (
+                  <li>
+                    <a href={email}>Email</a>
+                  </li>
+                ) : null}
+                <li>
+                  <a href={resume.href}>{resume.download ? "Résumé (PDF)" : "Printable résumé"}</a>
+                </li>
+              </ul>
+            </nav>
+          </div>
+        </div>
+
+        <div className="ft3-end">
+          <p>
+            © {site.name} · {site.brand}
           </p>
+          <p className="ft3-clock">
+            <i />
+            Hyderabad <span data-ft3-clock>--:--</span> IST
+          </p>
+          <p className="ft3-note">Client work is described without confidential data, code, or internal architecture.</p>
+          <a href="#main" className="ft3-up" aria-label="Back to the top">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M12 19V5M5 12l7-7 7 7" />
+            </svg>
+          </a>
         </div>
-
-        <nav aria-label="Footer">
-          <p className="font-mono text-[0.7rem] tracking-[0.2em] text-mist-500 uppercase">Site</p>
-          <ul className="mt-4 grid grid-cols-2 gap-y-2 text-sm md:grid-cols-1">
-            {site.nav.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} className="text-mist-300 hover:text-paper-50">
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-            <li>
-              <Link href="/resume" className="text-mist-300 hover:text-paper-50">
-                Résumé
-              </Link>
-            </li>
-          </ul>
-        </nav>
-
-        <div>
-          <p className="font-mono text-[0.7rem] tracking-[0.2em] text-mist-500 uppercase">Elsewhere</p>
-          <ul className="mt-4 space-y-2 text-sm">
-            <li>
-              <a href={site.links.github.href} target="_blank" rel="noopener noreferrer" className="text-mist-300 hover:text-paper-50">
-                GitHub<span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            {!isPending(linkedin) ? (
-              <li>
-                <a href={linkedin.href} target="_blank" rel="noopener noreferrer" className="text-mist-300 hover:text-paper-50">
-                  LinkedIn<span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              </li>
-            ) : null}
-            {email ? (
-              <li>
-                <a href={email} className="text-mist-300 hover:text-paper-50">
-                  Email
-                </a>
-              </li>
-            ) : null}
-            <li>
-              <a href={resume.href} className="text-mist-300 hover:text-paper-50">
-                {resume.download ? "Download résumé (PDF)" : "Printable résumé"}
-              </a>
-            </li>
-          </ul>
-        </div>
-      </Container>
-      <Container className="flex flex-col gap-2 border-t border-paper-100/[0.06] py-6 text-xs text-mist-500 sm:flex-row sm:justify-between">
-        <p>© {site.name}. All rights reserved.</p>
-        <p>Client work is described without confidential data, code, or internal architecture.</p>
       </Container>
     </footer>
   );

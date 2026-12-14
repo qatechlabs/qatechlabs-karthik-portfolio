@@ -3,6 +3,9 @@ import { confidenceStack } from "../../src/content/home";
 import { guide } from "../../src/content/guide";
 import { walkthrough } from "../../src/content/walkthrough";
 
+/** The homepage walkthrough starts after the stack, which the first screen already builds. */
+const scenes = walkthrough.filter((scene) => scene.id !== "stack");
+
 /**
  * Headless Chromium has speech synthesis but no voices, so `onend` may never
  * fire. Stub it with an engine that ends each utterance after a short delay,
@@ -38,11 +41,14 @@ test.beforeEach(async ({ page }) => {
 });
 
 test.describe("confidence stack executes in order", () => {
-  test("layers activate L01 to L06 and then hand control to the visitor", async ({ page }) => {
+  test("layers land L01 to L06 in order, then the release is shown", async ({ page }) => {
     await page.goto("/");
     const stack = page.getByTestId("confidence-stack");
     const figure = stack.locator("xpath=ancestor::figure");
-    await figure.scrollIntoViewIfNeeded();
+    // The stack builds in a loop; start a fresh run so the order can be followed from L01.
+    await expect(page.getByTestId("stack-replay")).toBeVisible({ timeout: 20000 });
+    await page.getByTestId("stack-replay").click();
+    await page.mouse.move(0, 0);
     await expect(figure).toHaveAttribute("data-sequencing", "true");
 
     const order = [...confidenceStack].reverse(); // L01 first
@@ -50,6 +56,7 @@ test.describe("confidence stack executes in order", () => {
       await expect(stack.getByRole("button", { name: new RegExp(layer.name) })).toHaveAttribute("aria-pressed", "true", { timeout: 4000 });
     }
     await expect(figure).not.toHaveAttribute("data-sequencing", "true", { timeout: 4000 });
+    await expect(figure).toHaveAttribute("data-phase", "release");
     await expect(page.getByTestId("stack-replay")).toBeVisible();
   });
 
@@ -57,8 +64,9 @@ test.describe("confidence stack executes in order", () => {
     await page.goto("/");
     const stack = page.getByTestId("confidence-stack");
     await stack.scrollIntoViewIfNeeded();
-    await expect(page.getByTestId("stack-replay")).toBeVisible({ timeout: 12000 });
+    await expect(page.getByTestId("stack-replay")).toBeVisible({ timeout: 20000 });
     await page.getByTestId("stack-replay").click();
+    await page.mouse.move(0, 0);
     const first = [...confidenceStack].reverse()[0];
     await expect(stack.getByRole("button", { name: new RegExp(first.name) })).toHaveAttribute("aria-pressed", "true", { timeout: 3000 });
   });
@@ -100,20 +108,17 @@ test.describe("spoken guide", () => {
   test("narration follows the walkthrough scenes", async ({ page }) => {
     await page.goto("/");
     const section = page.getByTestId("walkthrough");
-    const box = (await section.boundingBox())!;
-    const viewport = page.viewportSize()!;
-    const perScene = (box.height - viewport.height) / walkthrough.length;
-
-    await page.evaluate((top) => window.scrollTo(0, top), box.y + 10);
+    await section.scrollIntoViewIfNeeded();
     await page.getByTestId("walkthrough-voice").click();
     await expect(page.getByTestId("walkthrough-voice")).toHaveAttribute("aria-pressed", "true");
-    await expect(page.getByTestId("guide-caption")).toHaveText(walkthrough[0].spoken[0].text);
+    await expect(page.getByTestId("guide-caption")).toHaveText(scenes[0].spoken[0].text);
 
-    await page.evaluate((top) => window.scrollTo(0, top), box.y + perScene * 2 + 10);
-    await expect(section).toHaveAttribute("data-scene", walkthrough[2].id);
-    await expect(page.getByTestId("guide-caption")).toHaveText(walkthrough[2].spoken[0].text, { timeout: 4000 });
+    await page.getByRole("button", { name: `Scene 3: ${scenes[2].kicker}` }).click();
+    await expect(section).toHaveAttribute("data-scene", scenes[2].id);
+    await expect(page.getByTestId("guide-caption")).toHaveText(scenes[2].spoken[0].text, { timeout: 4000 });
 
     await page.getByTestId("guide-narrate").click();
     await expect(page.getByTestId("walkthrough-voice")).toHaveAttribute("aria-pressed", "false");
   });
+
 });

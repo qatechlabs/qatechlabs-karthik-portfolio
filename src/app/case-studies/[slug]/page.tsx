@@ -38,7 +38,6 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
     <article>
       <ReadingProgress />
       <header className="relative overflow-hidden border-b border-paper-100/[0.07]">
-        <div aria-hidden="true" className="bg-blueprint absolute inset-0 opacity-70" />
         <Container className="relative pt-16 pb-16 sm:pt-24 sm:pb-20">
           <nav aria-label="Breadcrumb" className="text-sm text-mist-400">
             <Link href="/case-studies" className="hover:text-paper-50">

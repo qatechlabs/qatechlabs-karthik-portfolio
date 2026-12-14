@@ -14,7 +14,9 @@ test("case study index lists every study and each link resolves", async ({ page 
 test("homepage features only featured case studies", async ({ page }) => {
   await page.goto("/");
   const featured = caseStudies.filter((study) => study.featured);
-  await expect(page.getByTestId("case-study-card")).toHaveCount(featured.length);
+  const list = page.getByRole("list", { name: "Featured case studies" });
+  await expect(list.getByRole("button")).toHaveCount(featured.length);
+  for (const study of featured) await expect(list).toContainText(study.title);
 });
 
 for (const study of caseStudies) {
