@@ -69,7 +69,7 @@ export function RiskScene({ progress }: SceneProps) {
       ))}
 
       <motion.text x={305} y={486} textAnchor="middle" fill={ink.rose} style={{ ...mono, opacity: coverLabel }}>
-        COVERAGE DESIGNED AROUND RISK
+        Coverage designed around risk
       </motion.text>
     </svg>
   );
@@ -94,7 +94,7 @@ function Node({ x, y, label, source, from, to, kind }: { x: number; y: number; l
     <motion.g style={{ opacity: step, scale, transformOrigin: `${x}px ${y}px` }}>
       <rect x={x - w / 2} y={y - 16} width={w} height={32} rx={kind === "flow" ? 16 : 6} fill={kind === "flow" ? ink.panel : ink.panelDeep} stroke={kind === "flow" ? ink.lineSoft : ink.line} />
       <text x={x} y={y + 4} textAnchor="middle" fill={kind === "flow" ? ink.textSoft : ink.text} style={kind === "flow" ? sans : { ...mono, letterSpacing: "0.08em" }}>
-        {kind === "flow" ? label : label.toUpperCase()}
+        {kind === "flow" ? label : label}
       </text>
     </motion.g>
   );

@@ -29,7 +29,7 @@ const diagrams: Record<WalkthroughScene["id"], ComponentType<SceneProps>> = {
 /** Seconds per scene while the walkthrough plays by itself. */
 const PLAY_SECONDS = 11;
 /** Seconds per scene when the guide is also narrating. */
-const PLAY_SECONDS_NARRATED = 15;
+const PLAY_SECONDS_NARRATED = 23; // the recorded narration runs up to about 21 s per scene
 
 /**
  * A guided, narrated walkthrough on one screen. It plays by itself in a loop, scene after scene,

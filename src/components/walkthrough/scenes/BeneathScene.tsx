@@ -42,7 +42,7 @@ export function BeneathScene({ progress }: SceneProps) {
       <motion.g style={{ opacity: layers }}>
         <rect x={225} y={226} width={160} height={48} rx={6} fill={ink.panelDeep} stroke={ink.line} />
         <text x={305} y={246} textAnchor="middle" fill={ink.mono} style={mono}>
-          KAFKA TOPIC
+          Kafka topic
         </text>
         <text x={305} y={264} textAnchor="middle" fill={ink.text} style={sans}>
           payments.settled
@@ -55,20 +55,20 @@ export function BeneathScene({ progress }: SceneProps) {
         <circle cx={0} cy={250} r={7} fill={ink.rose} />
         <circle cx={0} cy={250} r={13} fill="none" stroke={ink.roseSoft} />
       </motion.g>
-      <motion.text x={196} y={236} textAnchor="middle" fill={ink.rose} style={{ ...mono, opacity: publishedLabel }}>
-        PUBLISHED
+      <motion.text x={196} y={214} textAnchor="middle" fill={ink.rose} style={{ ...mono, opacity: publishedLabel }}>
+        Published
       </motion.text>
-      <motion.text x={413} y={236} textAnchor="middle" fill={ink.rose} style={{ ...mono, opacity: consumedLabel }}>
-        CONSUMED
+      <motion.text x={413} y={214} textAnchor="middle" fill={ink.rose} style={{ ...mono, opacity: consumedLabel }}>
+        Consumed
       </motion.text>
 
       <motion.g style={{ opacity: verify, y: verifyY }}>
-        <rect x={395} y={300} width={190} height={58} rx={8} fill={ink.panelDeep} stroke={ink.rose} />
-        <text x={410} y={322} fill={ink.rose} style={mono}>
-          STATE
+        <rect x={385} y={298} width={200} height={64} rx={10} fill={ink.panel} stroke={ink.rose} strokeWidth={1.5} />
+        <text x={402} y={322} fill={ink.rose} style={mono}>
+          Resulting state
         </text>
-        <text x={410} y={342} fill={ink.text} style={{ fontFamily: "var(--font-mono)", fontSize: 12 }}>
-          status: SETTLED ✓
+        <text x={402} y={346} fill={ink.paper} style={{ fontFamily: "var(--font-sans)", fontSize: 15, fontWeight: 600 }}>
+          Payment settled ✓
         </text>
       </motion.g>
       <motion.line x1={490} y1={274} x2={490} y2={300} stroke={ink.rose} style={{ pathLength: verify }} />
@@ -76,7 +76,7 @@ export function BeneathScene({ progress }: SceneProps) {
       <motion.g style={{ opacity: trace }}>
         <rect x={60} y={392} width={490} height={76} rx={10} fill={ink.panel} stroke={ink.lineSoft} />
         <text x={80} y={416} fill={ink.mono} style={mono}>
-          SPLUNK · DYNATRACE
+          Splunk · Dynatrace
         </text>
         <text x={540} y={416} textAnchor="end" fill={ink.textSoft} style={{ ...sans, fontSize: 11 }}>
           correlationId 7f3a…

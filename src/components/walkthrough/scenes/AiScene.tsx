@@ -44,7 +44,7 @@ export function AiScene({ progress }: SceneProps) {
       <motion.g style={{ opacity: reviewerOpacity }}>
         <rect x={420} y={70} width={150} height={60} rx={10} fill={ink.panel} stroke={ink.rose} />
         <text x={440} y={94} fill={ink.rose} style={mono}>
-          ENGINEER
+          Engineer
         </text>
         <text x={440} y={114} fill={ink.text} style={sans} fontWeight={500}>
           reviews every one
@@ -55,20 +55,20 @@ export function AiScene({ progress }: SceneProps) {
       <motion.g style={{ opacity: assertBox, y: assertY }}>
         <rect x={120} y={214} width={420} height={120} rx={10} fill={ink.panelDeep} stroke={ink.line} />
         <text x={140} y={238} fill={ink.mono} style={mono}>
-          DETERMINISTIC ASSERTION
+          Deterministic assertion
         </text>
         {codeLines.map((line, i) => (
           <CodeLine key={line} line={line} i={i} assert={assert} />
         ))}
       </motion.g>
-      <motion.text x={540} y={238} textAnchor="end" fill={ink.rose} style={{ ...mono, opacity: verdictLabel }}>
-        NO MODEL IN THE VERDICT
+      <motion.text x={522} y={238} textAnchor="end" fill={ink.rose} style={{ ...mono, opacity: verdictLabel }}>
+        No model in the verdict
       </motion.text>
 
-      <motion.line x1={330} y1={334} x2={330} y2={382} stroke={ink.rose} style={{ pathLength: ownLine }} />
+      <motion.line x1={330} y1={334} x2={330} y2={370} stroke={ink.rose} style={{ pathLength: ownLine }} />
       <motion.g style={{ opacity: ownBox, scale: ownScale, transformOrigin: "330px 420px" }}>
-        <circle cx={330} cy={420} r={36} fill={ink.panelDeep} stroke={ink.rose} strokeWidth={1.5} />
-        <circle cx={330} cy={420} r={48} fill="none" stroke={ink.roseSoft} />
+        <circle cx={330} cy={420} r={50} fill={ink.panelDeep} stroke={ink.rose} strokeWidth={1.5} />
+        <circle cx={330} cy={420} r={62} fill="none" stroke={ink.roseSoft} />
         <text x={330} y={416} textAnchor="middle" fill={ink.paper} style={sans} fontWeight={500}>
           Release
         </text>
@@ -90,7 +90,7 @@ function Proposal({ label, i, propose, review }: { label: string; i: number; pro
   return (
     <motion.g style={{ x, opacity: t }}>
       <rect x={0} y={y} width={150} height={28} rx={14} fill={ink.panelDeep} stroke={ink.lineSoft} />
-      <text x={14} y={y + 18} fill={ink.textSoft} style={{ fontFamily: "var(--font-mono)", fontSize: 11 }}>
+      <text x={14} y={y + 18} fill={ink.textSoft} style={{ fontFamily: "var(--font-sans)", fontSize: 11 }}>
         {label}
       </text>
       <motion.g style={{ opacity: verdict, scale: verdictScale, transformOrigin: `136px ${y + 14}px` }}>
@@ -108,7 +108,7 @@ function Proposal({ label, i, propose, review }: { label: string; i: number; pro
 function CodeLine({ line, i, assert }: { line: string; i: number; assert: MotionValue<number> }) {
   const opacity = useTransform(assert, [0.45 + i * 0.15, 0.6 + i * 0.15], [0, 1], { clamp: true });
   return (
-    <motion.text x={140} y={266 + i * 20} fill={i === 0 ? ink.paper : ink.text} style={{ fontFamily: "var(--font-mono)", fontSize: 12.5, opacity }}>
+    <motion.text xmlSpace="preserve" x={140} y={266 + i * 20} fill={i === 0 ? ink.paper : ink.text} style={{ fontFamily: "var(--font-mono)", fontSize: 12.5, opacity }}>
       {line}
     </motion.text>
   );

@@ -41,7 +41,7 @@ export function GatesScene({ progress }: SceneProps) {
       </motion.g>
 
       <motion.text x={305} y={470} textAnchor="middle" fill={ink.rose} style={{ ...mono, opacity: release }}>
-        A SIGNAL THE TEAM CAN TRUST
+        A signal the team can trust
       </motion.text>
     </svg>
   );
@@ -91,7 +91,7 @@ function StageNode({ stage, i, travel, release }: { stage: (typeof stages)[numbe
         {stage.label}
       </motion.text>
       <motion.text x={stage.x} y={Y + (isGate ? 84 : 52)} textAnchor="middle" fill={ink.mono} style={{ ...mono, opacity: subOpacity }}>
-        {stage.sub.toUpperCase()}
+        {stage.sub}
       </motion.text>
     </g>
   );

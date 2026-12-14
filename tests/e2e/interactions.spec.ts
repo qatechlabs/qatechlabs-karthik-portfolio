@@ -22,7 +22,7 @@ test.describe("guided walkthrough", () => {
     await page.mouse.move(0, 0);
     await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
     const lastPane = page.locator(`[data-scene-pane="${scenes[scenes.length - 1].id}"]`);
-    const finalLabel = lastPane.getByText("NO MODEL IN THE VERDICT");
+    const finalLabel = lastPane.getByText("No model in the verdict");
     await expect
       .poll(async () => Number(await finalLabel.evaluate((el) => getComputedStyle(el).opacity)), { timeout: 15000 })
       .toBeGreaterThan(0.95);
@@ -61,7 +61,7 @@ test.describe("guided walkthrough", () => {
     for (const scene of scenes) {
       await expect(section.getByRole("heading", { level: 3, name: scene.title })).toBeVisible();
     }
-    await expect(section.getByText("NO MODEL IN THE VERDICT")).toHaveCSS("opacity", "1");
+    await expect(section.getByText("No model in the verdict")).toHaveCSS("opacity", "1");
     await context.close();
   });
 });

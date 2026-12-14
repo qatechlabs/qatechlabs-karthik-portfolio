@@ -37,6 +37,15 @@ test.beforeEach(async ({ page }) => {
     };
     Object.defineProperty(window, "speechSynthesis", { value: synth, configurable: true });
     Object.defineProperty(window, "SpeechSynthesisUtterance", { value: FakeUtterance, configurable: true });
+    // Recorded lines: play() ends each clip after a short delay and records what was played.
+    const played: string[] = [];
+    Object.defineProperty(window, "__played", { value: played });
+    HTMLMediaElement.prototype.play = function (this: HTMLMediaElement) {
+      played.push(this.src);
+      setTimeout(() => this.onended?.(new Event("ended")), 1500);
+      return Promise.resolve();
+    };
+    HTMLMediaElement.prototype.pause = () => undefined;
   });
 });
 
@@ -92,8 +101,8 @@ test.describe("spoken guide", () => {
     await expect(page.getByTestId("guide-caption")).toHaveText(guide.intro[1].text, { timeout: 4000 });
     await page.getByTestId("guide-stop").click();
     await expect(page.getByTestId("guide-character")).not.toHaveAttribute("data-speaking", "true");
-    const spoken = await page.evaluate(() => (window.speechSynthesis as unknown as { spoken: string[] }).spoken);
-    expect(spoken[0]).toBe(guide.intro[0].text);
+    const played = await page.evaluate(() => (window as unknown as { __played: string[] }).__played);
+    expect(played[0]).toContain(guide.intro[0].audio);
   });
 
   test("launcher opens the panel and the guide can be closed", async ({ page }) => {
